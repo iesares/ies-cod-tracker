@@ -21,3 +21,5 @@ button,input,select{max-width:100%}button:focus-visible,summary:focus-visible{ou
 .danger-button{color:#ff9b9b;border-color:#a54b4b}.danger-button:hover:not(:disabled){background:#4a2027;color:#fff;border-color:#ff9b9b}
 
 .score-editor{margin:16px 0;border-color:var(--gold)}
+
+.player-actions{display:flex;gap:8px;flex-wrap:wrap}
