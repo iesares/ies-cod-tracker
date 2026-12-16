@@ -13,3 +13,5 @@ button,input,select{max-width:100%}button:focus-visible,summary:focus-visible{ou
 @media(max-width:720px){.brandmark{width:76px}.hero{padding:22px 0;gap:10px}.hero-logo{width:30%;min-width:75px}.hero h1{font-size:clamp(23px,5.8vw,38px)}.hero p{font-size:13px}.login-panel{margin:24px auto;padding:20px}.login-logo{max-width:270px}.private-pill{margin-left:auto}.tabs{background:#080c10}.stat-card{border-radius:8px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .player-picture{width:48px;height:48px;object-fit:cover;border:1px solid var(--gold);border-radius:8px;background:var(--bg);vertical-align:middle;flex-shrink:0}.player-picture.large{width:112px;height:112px;margin:8px 12px 8px 0;box-shadow:0 0 16px #00d9ed22}
+
+.team-logo{width:48px;height:48px;object-fit:contain;flex-shrink:0;vertical-align:middle;background:#080c10;border:1px solid var(--line);border-radius:8px;padding:3px}.team-logo-editor{flex:1;min-width:160px}.team-logo-editor summary{cursor:pointer;color:var(--gold2)}.team-logo-editor p{font-size:12px;color:var(--muted)}
