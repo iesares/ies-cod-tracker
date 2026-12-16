@@ -6,7 +6,7 @@ export const metadata: Metadata = {
  manifest: '/manifest.webmanifest', icons: {icon:'/ies-192.png', apple:'/ies-192.png'},
  appleWebApp: {capable:true, title:'IES Tracker', statusBarStyle:'black-translucent'},
 };
-export const viewport: Viewport = {width:'device-width', initialScale:1, themeColor:'#090a0c', viewportFit:'cover'};
+export const viewport: Viewport = {width:'device-width', initialScale:1, themeColor:'#080c10', viewportFit:'cover'};
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
  return <html lang="en"><body>{children}<InstallHelp/></body></html>;
 }
