@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
+import Fantasy from "./fantasy";
 import { RatingsProvider, RatingsBoard, RatingsPreview, RatingBadge, PlayerRating, TeamRating, CompareRatings } from "./ratings";
 
 const modes = ["Hardpoint", "Search & Destroy", "Hijack"];
-const nav = ["Overview", "Players", "Teams", "Rosters", "Matches", "Analytics", "Leaderboards", "Ratings", "MVP", "Highlights", "Compare", "My Profile"];
+const nav = ["Overview", "Players", "Teams", "Rosters", "Matches", "Analytics", "Leaderboards", "Ratings", "Fantasy", "MVP", "Highlights", "Compare", "My Profile"];
 
 function Dashboard({role,orgId}:{role:string;orgId:string}) {
   const [active, setActive] = useState("Overview");
@@ -109,6 +110,7 @@ function Dashboard({role,orgId}:{role:string;orgId:string}) {
       {active === "Analytics" && <Analytics orgId={orgId} players={players} teams={teams}/>}
 
       {active === "Leaderboards" && <><RatingsPreview players={players} onPlayer={id=>{setCareer(id);setActive("Players");}} onAll={()=>setActive("Ratings")}/><Leaderboards orgId={orgId} players={players} teams={teams}/></>}
+      {active === "Fantasy" && <Fantasy key={orgId} orgId={orgId}/>}
       {active === "Ratings" && <RatingsBoard orgId={orgId} role={role} players={players} teams={teams} rosters={rosters} onPlayer={id=>{setCareer(id);setActive("Players");}} onTeam={id=>{setTeamProfile(id);setActive("Teams");}}/>}
 
       {active === "Accounts" && role === "owner" && <Accounts/>}
@@ -258,7 +260,7 @@ export default function Home() {
   }
   if(recovery && session) return <main className="shell"><section className="panel"><h2>Reset password</h2><form onSubmit={async e=>{e.preventDefault();if(!supabase||busy)return;setBusy(true);try{const r=await supabase.auth.updateUser({password});if(r.error)throw r.error;setPassword('');setRecovery(false);await supabase.auth.signOut();setMessage('Password updated. Sign in again.');}catch(e:any){setError(e.message);}finally{setBusy(false);}}}><label>New password<input type="password" minLength={8} required autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="gold-button" disabled={busy}>Update password</button></form>{error&&<p role="alert">{error}</p>}</section></main>;
   if (loading || (session && !role)) return <main className="shell"><p>Checking IES access…</p></main>;
-  if (session && role !== "denied") return <><div className="shell" style={{paddingBottom:0}}><span className="status">SIGNED IN · {role.toUpperCase()} · V1.6.0</span> <button className="tab" onClick={signOut}>Sign out</button>{error && <p role="alert">{error}</p>}</div><Dashboard key={session.user.id} role={role} orgId={orgId}/></>;
+  if (session && role !== "denied") return <><div className="shell" style={{paddingBottom:0}}><span className="status">SIGNED IN · {role.toUpperCase()} · V1.7.0</span> <button className="tab" onClick={signOut}>Sign out</button>{error && <p role="alert">{error}</p>}</div><Dashboard key={session.user.id} role={role} orgId={orgId}/></>;
   return <main className="shell"><section className="panel login-panel">
     <img className="login-logo" src="/ies-logo.webp" alt="Inevitable Esports"/><div className="eyebrow">IES COMMUNITY PLATFORM</div><h2>IES COD Tracker</h2>
     {session ? <><p>Access denied. Your account may be suspended or unverified. Contact an IES owner.</p><button className="gold-button" onClick={signOut}>Sign out</button></> : <form onSubmit={async e => {
